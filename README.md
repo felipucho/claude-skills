@@ -31,6 +31,14 @@ La lista está en [skills.txt](skills.txt) (`<fuente> <skill>`). Una sola:
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code -y
 ```
 
+### 1b. Skills sin fuente instalable
+
+Las carpetas de [custom-skills/](custom-skills) (`ig-*`, `unslop`, `unslop-anything`, `seo-*`, `ui-taste`) no salen de ningún repo instalable. Los scripts las copian a `~/.claude/skills` si no existen. `scrapling` sale de `skills.txt` (entrada `scrapling-official`).
+
+### 1c. Skills "estacionadas"
+
+`config/CLAUDE.md` lista skills estacionadas (ocultas del listado de sesión para ahorrar contexto). Se leen del disco: las de `~/.agents/skills/<n>` (las que instala `skills add`) y las de `~/.claude/skills-off/<n>`. Estacionar es opcional: mover la carpeta de `~/.claude/skills/<n>` a `~/.claude/skills-off/<n>`. Las que `CLAUDE.md` marca con **O** van en `skills-off`.
+
 ## 2. Plugins
 
 Ver [plugins.md](plugins.md). Incluye `claude-seo` (familia `seo-*`).
@@ -45,11 +53,12 @@ Ver [plugins.md](plugins.md). Incluye `claude-seo` (familia `seo-*`).
 
 ## 4. Configuración
 
-Archivos en [config/](config):
+Archivos en [config/](config) (`settings.json` no se sube: tiene permisos y datos personales; ver nota abajo):
 
 | Archivo | Destino | Qué hace |
 |---|---|---|
-| `config/CLAUDE.md` | `~/.claude/CLAUDE.md` | Reglas globales: perfil, correcciones directas, caveman ultra, buscar código siempre con el índice de codebase-memory, usar skills antes de improvisar (tabla tarea → skill), cuándo usar subagentes, skills de ECC y Superpowers leídas del disco, ahorro de tokens |
+| `config/CLAUDE.md` | `~/.claude/CLAUDE.md` | Reglas globales (versión 2026-12): perfil, correcciones directas, caveman ultra, buscar código siempre con el índice de codebase-memory, usar skills antes de improvisar (tabla tarea → skill), cuándo usar subagentes, skills de ECC y Superpowers leídas del disco, ahorro de tokens |
+| `config/docs/` | `~/.claude/docs/` | `modelos.md` (qué modelo y esfuerzo usar), `skills-routing.md` (tarea → skill, plugins desactivados), `herramientas.md` (agent-desktop, voz). `CLAUDE.md` los cita |
 | `config/caveman-config.json` | Windows: `%APPDATA%\caveman\config.json` · macOS/Linux: `~/.config/caveman/config.json` | Caveman arranca en `ultra` |
 
 Además:
@@ -89,3 +98,9 @@ Reglas:
 
 - No cortar a mitad un `marketplace add` ni una instalación de skills: deja procesos y carpetas trabadas.
 - Antes de reinstalar algo, verificar si ya está (`~/.claude/skills`, `claude plugin list`, `claude mcp list`).
+
+## 5. Mods propios y `settings.json`
+
+- Mods (`agent-sync`, `agent-watch`): [mods/](mods), ver `plugins.md`.
+- `settings.json` no está en el repo. Claves a rehacer a mano: `enabledPlugins` (activos: caveman, agent-sync, clauth; desactivados: ecc, superpowers, vercel, frontend-design, claude-seo, agent-watch), `language`, `effortLevel` y `permissions`.
+- MCP: `codebase-memory-mcp` y `clauth` (ver tabla de la sección 3).

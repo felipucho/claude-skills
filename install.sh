@@ -21,3 +21,11 @@ for skill in $(echo "$entries" | awk '{print $2}'); do
   [ -f "$HOME/.claude/skills/$skill/SKILL.md" ] || missing="$missing $skill"
 done
 if [ -n "$missing" ]; then echo "!! faltan:$missing"; else echo "OK: todas las skills instaladas"; fi
+
+# Skills sin fuente instalable (custom-skills/): copiar a ~/.claude/skills
+mkdir -p "$HOME/.claude/skills"
+for d in custom-skills/*/; do
+  n=$(basename "$d")
+  [ -d "$HOME/.claude/skills/$n" ] || cp -r "$d" "$HOME/.claude/skills/$n"
+done
+echo "OK: custom-skills copiadas"

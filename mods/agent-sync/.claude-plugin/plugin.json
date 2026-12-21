@@ -1,0 +1,6 @@
+{
+  "name": "agent-sync",
+  "version": "0.1.0",
+  "description": "Registra al instante los agentes de .claude/agents (proyecto) y ~/.claude/agents que creás o editás, sin reiniciar la sesión.",
+  "author": { "name": "Felipe Pautasso" }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "felipe-mods",
+  "owner": { "name": "Felipe Pautasso" },
+  "plugins": [
+    { "name": "agent-watch", "source": "./agent-watch", "description": "Panel en vivo de agentes" },
+    { "name": "agent-sync", "source": "./agent-sync", "description": "Registra al instante agentes nuevos de .claude/agents" }
+  ]
+}

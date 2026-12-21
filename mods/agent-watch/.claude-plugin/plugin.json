@@ -1,0 +1,7 @@
+{
+  "name": "agent-watch",
+  "version": "0.1.0",
+  "description": "Panel en vivo de agentes: qué hace cada uno, con qué modelo, herramientas y estado de la sesión y la cuenta.",
+  "author": { "name": "Felipe Pautasso" },
+  "types": "./types/index.d.ts"
+}

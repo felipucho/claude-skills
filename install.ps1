@@ -30,3 +30,12 @@ foreach ($p in $procs) { if ($p.ExitCode -ne 0) { Write-Warning "falló: $($p.So
 $missing = $groups.Values | ForEach-Object { $_ } |
   Where-Object { -not (Test-Path "$env:USERPROFILE\.claude\skills\$_\SKILL.md") }
 if ($missing) { Write-Warning "faltan: $($missing -join ', ')" } else { Write-Host 'OK: todas las skills instaladas' }
+
+# Skills sin fuente instalable (custom-skills/): copiar a ~/.claude/skills
+$dest = Join-Path $env:USERPROFILE '.claude\skills'
+New-Item -ItemType Directory -Force $dest | Out-Null
+Get-ChildItem custom-skills -Directory | ForEach-Object {
+  $t = Join-Path $dest $_.Name
+  if (-not (Test-Path $t)) { Copy-Item $_.FullName $t -Recurse }
+}
+Write-Host 'OK: custom-skills copiadas'

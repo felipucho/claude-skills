@@ -55,3 +55,26 @@ anthropics/skills xlsx
 
 # Scrapling (la skill vive en una subcarpeta del repo)
 https://github.com/D4Vinci/Scrapling/tree/main/agent-skill/Scrapling-Skill scrapling-official
+
+# Calidad y diseño web
+addyosmani/web-quality-skills accessibility
+nextlevelbuilder/ui-ux-pro-max-skill ui-ux-pro-max
+felipucho/apple-design-liquid-glass apple-design-liquid-glass
+
+# Marca
+arnabbagxd/Brand-building-skills brand-naming
+mike-coulbourn/claude-vibes brand-color-psychology
+coreyhaines31/marketingskills prospecting
+
+# Herramientas (escritorio, navegador, video, voz)
+vercel-labs/agent-desktop agent-desktop
+microsoft/playwright-cli playwright-cli
+heygen-com/hyperframes hyperframes
+heygen-com/hyperframes hyperframes-cli
+heygen-com/hyperframes hyperframes-registry
+heygen-com/hyperframes media-use
+elevenlabs/skills music
+elevenlabs/skills sound-effects
+elevenlabs/skills text-to-speech
+
+# Sin fuente instalable: viven en custom-skills/ (ig-*, unslop*, seo-*, ui-taste). Ver README sección 1b.
